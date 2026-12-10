@@ -1,0 +1,19 @@
+name: Rename v2 file to index.html
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file
+        run: |
+          git mv shou-jin-ti-qian-zi-wen-te-dian-fen-xi-v2.html index.html
+          git config user.name "ningo-jianpin"
+          git config user.email "ningo-jianpin@users.noreply.github.com"
+          git commit -m "Rename v2 HTML file to index.html"
+          git push
